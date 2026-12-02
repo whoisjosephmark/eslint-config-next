@@ -1,6 +1,10 @@
-import nextPlugin from "@next/eslint-plugin-next"
 import { fixupPluginRules } from "@eslint/compat"
 import jmReact from "@josephmark/eslint-config-react"
+import nextPlugin from "@next/eslint-plugin-next"
+
+// The plugin is CommonJS, so `configs` is only reachable through the default export
+// eslint-disable-next-line import/no-named-as-default-member
+const nextConfigs = nextPlugin.configs
 
 /** @type {import("eslint").Linter.Config[]} */
 export default [
@@ -11,8 +15,8 @@ export default [
       "@next/next": fixupPluginRules(nextPlugin),
     },
     rules: {
-      ...nextPlugin.configs.recommended.rules,
-      ...nextPlugin.configs["core-web-vitals"].rules,
+      ...nextConfigs.recommended.rules,
+      ...nextConfigs["core-web-vitals"].rules,
     },
   },
   {
@@ -39,8 +43,7 @@ export default [
           groups: ["builtin", "external", "internal", ["parent", "sibling", "index"], "object", "type"],
           pathGroups: [
             // React, then Next, at the very top
-            { pattern: "react", group: "builtin", position: "before" },
-            { pattern: "react-dom{,/**}", group: "builtin", position: "before" },
+            { pattern: "react{,-dom}{,/**}", group: "builtin", position: "before" },
             { pattern: "next{,/**}", group: "builtin", position: "after" },
             // Project-level vendor wrappers sit with external packages
             { pattern: "@/lib/**", group: "external", position: "after" },
