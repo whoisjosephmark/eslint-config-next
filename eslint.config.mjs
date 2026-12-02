@@ -30,4 +30,31 @@ export default [
       "react/display-name": ["off"],
     },
   },
+  {
+    name: "@josephmark/eslint-config-next:import-order",
+    rules: {
+      "import/order": [
+        "warn",
+        {
+          groups: ["builtin", "external", "internal", ["parent", "sibling", "index"], "object", "type"],
+          pathGroups: [
+            // React, then Next, at the very top
+            { pattern: "react", group: "builtin", position: "before" },
+            { pattern: "react-dom{,/**}", group: "builtin", position: "before" },
+            { pattern: "next{,/**}", group: "builtin", position: "after" },
+            // Project-level vendor wrappers sit with external packages
+            { pattern: "@/lib/**", group: "external", position: "after" },
+            // Internal: utils & hooks, then components, then icons
+            { pattern: "@/utils/**", group: "internal", position: "before" },
+            { pattern: "@/hooks/**", group: "internal", position: "before" },
+            { pattern: "@/components/**", group: "internal", position: "before" },
+            { pattern: "@/icons/**", group: "internal", position: "before" },
+          ],
+          pathGroupsExcludedImportTypes: ["builtin"],
+          alphabetize: { order: "asc", caseInsensitive: true },
+          "newlines-between": "always",
+        },
+      ],
+    },
+  },
 ]
