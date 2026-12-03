@@ -3,8 +3,11 @@
   "version": "1.4.3",
   "description": "The Josephmark team's Next.js/Typescript linter config",
   "main": "eslint.config.mjs",
+  "files": [
+    "eslint.config.mjs"
+  ],
   "scripts": {
-    "test": "eslint test/"
+    "test": "eslint --ignore-pattern \"test/fixtures/**\" . && node --test \"test/*.test.mjs\""
   },
   "repository": {
     "type": "git",
@@ -24,16 +27,19 @@
   "homepage": "https://github.com/whoisjosephmark/eslint-config-next#readme",
   "dependencies": {
     "@eslint/compat": "^2.1.0",
-    "@josephmark/eslint-config-react": "^1.2.1",
+    "@josephmark/eslint-config-react": "^2.0.0",
     "@next/eslint-plugin-next": "^16.2.6"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
     "eslint": "^10.3.0",
     "prettier": "^3.3.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "eslint": "^8 || ^9 || ^10",
+    "eslint": "^9 || ^10",
     "next": ">=12",
     "typescript": ">=4"
   },

@@ -1,8 +1,12 @@
-import nextPlugin from "@next/eslint-plugin-next"
 import { fixupPluginRules } from "@eslint/compat"
 import jmReact from "@josephmark/eslint-config-react"
+import nextPlugin from "@next/eslint-plugin-next"
 
-/** @type {import("eslint").Linter.FlatConfig[]} */
+// The plugin is CommonJS, so `configs` is only reachable through the default export
+// eslint-disable-next-line import/no-named-as-default-member
+const nextConfigs = nextPlugin.configs
+
+/** @type {import("eslint").Linter.Config[]} */
 export default [
   ...jmReact,
   {
@@ -11,8 +15,8 @@ export default [
       "@next/next": fixupPluginRules(nextPlugin),
     },
     rules: {
-      ...nextPlugin.configs.recommended.rules,
-      ...nextPlugin.configs["core-web-vitals"].rules,
+      ...nextConfigs.recommended.rules,
+      ...nextConfigs["core-web-vitals"].rules,
     },
   },
   {
@@ -28,6 +32,32 @@ export default [
         },
       ],
       "react/display-name": ["off"],
+    },
+  },
+  {
+    name: "@josephmark/eslint-config-next:import-order",
+    rules: {
+      "import/order": [
+        "warn",
+        {
+          groups: ["builtin", "external", "internal", ["parent", "sibling", "index"], "object", "type"],
+          pathGroups: [
+            // React, then Next, at the very top
+            { pattern: "react{,-dom}{,/**}", group: "builtin", position: "before" },
+            { pattern: "next{,/**}", group: "builtin", position: "after" },
+            // Project-level vendor wrappers sit with external packages
+            { pattern: "@/lib/**", group: "external", position: "after" },
+            // Internal: utils & hooks, then components, then icons
+            { pattern: "@/utils/**", group: "internal", position: "before" },
+            { pattern: "@/hooks/**", group: "internal", position: "before" },
+            { pattern: "@/components/**", group: "internal", position: "before" },
+            { pattern: "@/icons/**", group: "internal", position: "before" },
+          ],
+          pathGroupsExcludedImportTypes: ["builtin"],
+          alphabetize: { order: "asc", caseInsensitive: true },
+          "newlines-between": "always",
+        },
+      ],
     },
   },
 ]
