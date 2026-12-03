@@ -27,7 +27,7 @@
   "homepage": "https://github.com/whoisjosephmark/eslint-config-next#readme",
   "dependencies": {
     "@eslint/compat": "^2.1.0",
-    "@josephmark/eslint-config-react": "^1.2.1",
+    "@josephmark/eslint-config-react": "^2.0.0",
     "@next/eslint-plugin-next": "^16.2.6"
   },
   "devDependencies": {
